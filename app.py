@@ -106,10 +106,7 @@ def voice():
 
     if is_allowed(caller):
         # Known number: connect straight through, no greeting, no screening.
-        # Pass through the real caller's number so it shows on your phone.
-        # NOTE: some carriers reject unverified caller IDs and may override
-        # this back to the Twilio number, or flag the call as suspicious.
-        response.dial(YOUR_PHONE_NUMBER, caller_id=caller)
+        response.dial(YOUR_PHONE_NUMBER, caller_id=TWILIO_NUMBER)
         return Response(str(response), mimetype="text/xml")
 
     # Unknown number: screen with a short menu.
